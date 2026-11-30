@@ -124,6 +124,17 @@ public final class AppDatabase: Sendable {
             // 手动编辑转写稿时保留识别的原文，可以恢复
             try db.alter(table: "segment") { t in t.add(column: "originalText", .text) }
         }
+        m.registerMigration("v7") { db in
+            try db.create(table: "translation") { t in
+                t.column("meetingId", .text).notNull().references("meeting", onDelete: .cascade)
+                t.column("language", .text).notNull()
+                t.column("json", .text).notNull()
+                t.column("provider", .text).notNull()
+                t.column("model", .text).notNull()
+                t.column("createdAt", .datetime).notNull()
+                t.primaryKey(["meetingId", "language"])
+            }
+        }
         return m
     }
 }

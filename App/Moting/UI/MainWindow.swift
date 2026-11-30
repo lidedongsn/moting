@@ -324,6 +324,7 @@ struct MainWindow: View {
         marked = []
         var failed: [String] = []
         for m in list {
+            processing.translation.cancel(meetingID: m.id)
             do {
                 // 先删文件再删记录：文件删除失败时记录还在，可以再试
                 let dir = env.paths.meetingDirectory(m.id)

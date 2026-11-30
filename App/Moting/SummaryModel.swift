@@ -121,7 +121,7 @@ final class SummaryModel: ObservableObject {
         }
     }
 
-    private func client() throws -> OpenAICompatibleClient {
+    func client() throws -> OpenAICompatibleClient {
         if let e = service.validationError { throw SummaryError.network(e) }
         guard !service.model.trimmingCharacters(in: .whitespaces).isEmpty else { throw SummaryError.notConfigured }
         let key = try keys.read(account: service.name) ?? ""

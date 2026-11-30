@@ -53,6 +53,7 @@ struct DetailView: View {
     @State private var editingTurn: UUID?
     @State private var confirmRetranscribe = false
     @State private var confirmRestoreAll = false
+    @State private var showTranslation = false
     /// 正在显示的转写稿版本，以及它有没有改过或删过的句子（删掉的句子不在 segments 里）
     @State private var currentVersion: UUID?
     @State private var versionHasEdits = false
@@ -146,6 +147,10 @@ struct DetailView: View {
         }
         .onChange(of: showDraft) { _, _ in load() }
         .onChange(of: meeting.title) { _, t in if !editingTitle { title = t } }
+        .sheet(isPresented: $showTranslation) {
+            TranslationView(meeting: meeting, segments: segments, names: names,
+                            model: processing.translation, settings: processing.summary)
+        }
         .confirmationDialog("重新转写会丢掉手动修改", isPresented: $confirmRetranscribe, titleVisibility: .visible) {
             Button("仍然重新转写", role: .destructive) { processing.enqueue(meeting.id) }
         } message: {
@@ -177,6 +182,12 @@ struct DetailView: View {
     @ToolbarContentBuilder
     private var detailToolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
+            Button { showTranslation = true } label: {
+                Label("翻译", systemImage: "character.bubble")
+            }
+            .buttonStyle(ToolbarPillStyle())
+            .help("翻译当前转写稿")
+            .disabled(segments.isEmpty || meeting.status == .recording)
             // 录音按钮在「更多」左边，「更多」照 macOS 习惯放最右
             RecordButton(recorder: recorder)
             Menu {

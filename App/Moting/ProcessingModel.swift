@@ -31,6 +31,7 @@ final class ProcessingModel: ObservableObject {
     private let notifier = Notifier()
     /// AI 纪要（与会后处理共用通知）
     let summary: SummaryModel
+    let translation: TranslationModel
     private var powerMonitor: PowerMonitor?
 
     /// 请求打开主窗口；由常驻的菜单栏图标视图接收（悬浮窗、通知里拿不到 openWindow）
@@ -45,7 +46,9 @@ final class ProcessingModel: ObservableObject {
 
     init(env: AppEnvironment?) {
         self.env = env
-        summary = SummaryModel(env: env, notifier: notifier)
+        let summary = SummaryModel(env: env, notifier: notifier)
+        self.summary = summary
+        translation = TranslationModel(env: env, settings: summary)
         guard let env else { return }
         // 新用户在新手引导里授权，不要一启动就弹
         if UserDefaults.standard.bool(forKey: Onboarding.completedKey) { notifier.requestAuthorization() }

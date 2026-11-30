@@ -23,6 +23,7 @@ final class AppEnvironment: ObservableObject {
     let jobs: JobRepository
     let speakers: SpeakerRepository
     let summaries: SummaryRepository
+    let translations: TranslationRepository
     let modelStore: ModelStore
     let recordingFlag = RecordingFlag()
     let pipeline: PipelineRunner
@@ -37,6 +38,7 @@ final class AppEnvironment: ObservableObject {
         jobs = JobRepository(db: db)
         speakers = SpeakerRepository(db: db)
         summaries = SummaryRepository(db: db)
+        translations = TranslationRepository(db: db)
         modelStore = ModelStore(root: paths.modelsRoot,
                                 proxy: UserDefaults.standard.string(forKey: Self.proxyKey).flatMap(Self.proxyURL))
         let flag = recordingFlag

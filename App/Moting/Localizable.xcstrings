@@ -61,6 +61,16 @@
         }
       }
     },
+    "%@  %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@  %@"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "localizations": {
         "en": {
@@ -751,6 +761,16 @@
         }
       }
     },
+    "使用本机的 %@ 翻译，转写文字留在这台 Mac 上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate with the local %@ model. Transcript text stays on this Mac."
+          }
+        }
+      }
+    },
     "使用电池时": {
       "localizations": {
         "en": {
@@ -801,6 +821,16 @@
         }
       }
     },
+    "保留说话人与时间戳，翻译结果单独保存，不会修改原文。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep speakers and timestamps. Translations are saved separately without changing the original."
+          }
+        }
+      }
+    },
     "允许": {
       "localizations": {
         "en": {
@@ -847,6 +877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "About %@ in total"
+          }
+        }
+      }
+    },
+    "关闭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
@@ -1101,6 +1141,26 @@
         }
       }
     },
+    "原文": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        }
+      }
+    },
+    "原文已修改或重新转写，请重新翻译。下面保留上次翻译时的原文与译文。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The transcript has changed. Translate again to update it. The previous original and translation are shown below."
+          }
+        }
+      }
+    },
     "发现会议时提醒录音": {
       "localizations": {
         "en": {
@@ -1117,6 +1177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "取消翻译": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel translation"
           }
         }
       }
@@ -1491,6 +1561,16 @@
         }
       }
     },
+    "导出双语 Markdown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export bilingual Markdown"
+          }
+        }
+      }
+    },
     "导出失败：%@": {
       "localizations": {
         "en": {
@@ -1731,6 +1811,16 @@
         }
       }
     },
+    "开始翻译": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate"
+          }
+        }
+      }
+    },
     "开始设置": {
       "localizations": {
         "en": {
@@ -1931,6 +2021,16 @@
         }
       }
     },
+    "德语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "German"
+          }
+        }
+      }
+    },
     "恢复": {
       "localizations": {
         "en": {
@@ -2041,6 +2141,16 @@
         }
       }
     },
+    "拷贝双语文本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy bilingual text"
+          }
+        }
+      }
+    },
     "拷贝纪要": {
       "localizations": {
         "en": {
@@ -2057,6 +2167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy Transcript"
+          }
+        }
+      }
+    },
+    "按段查看原文和译文": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the original and translation side by side"
           }
         }
       }
@@ -2197,6 +2317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can't play: %@. Try again later."
+          }
+        }
+      }
+    },
+    "日语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanese"
           }
         }
       }
@@ -2481,6 +2611,16 @@
         }
       }
     },
+    "模型上下文设置过小，无法完成翻译。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model context limit is too small for translation."
+          }
+        }
+      }
+    },
     "模型下载失败：%@": {
       "localizations": {
         "en": {
@@ -2527,6 +2667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't read the model's response. The raw output was saved, and you can regenerate later."
+          }
+        }
+      }
+    },
+    "模型返回的译文不完整或格式不正确，请重试。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The translation is incomplete or incorrectly formatted. Please try again."
           }
         }
       }
@@ -2671,6 +2821,16 @@
         }
       }
     },
+    "正在翻译转写稿…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translating transcript…"
+          }
+        }
+      }
+    },
     "每场会议转写完成后，会自动把转写文字发给 %@。": {
       "localizations": {
         "en": {
@@ -2747,6 +2907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No microphone permission. Allow Moting in System Settings → Privacy & Security → Microphone."
+          }
+        }
+      }
+    },
+    "法语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "French"
           }
         }
       }
@@ -2981,6 +3151,26 @@
         }
       }
     },
+    "目标语言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target language"
+          }
+        }
+      }
+    },
+    "目标语言：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target language: %@"
+          }
+        }
+      }
+    },
     "磁盘只剩 %@": {
       "localizations": {
         "en": {
@@ -3087,6 +3277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wait until plugged in"
+          }
+        }
+      }
+    },
+    "简体中文": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simplified Chinese"
           }
         }
       }
@@ -3371,6 +3571,46 @@
         }
       }
     },
+    "翻译": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate"
+          }
+        }
+      }
+    },
+    "翻译当前转写稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate the current transcript"
+          }
+        }
+      }
+    },
+    "翻译时会将当前转写文字发送给 %@，不包含录音。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation sends the current transcript text to %@, without the recording."
+          }
+        }
+      }
+    },
+    "翻译转写稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate transcript"
+          }
+        }
+      }
+    },
     "腾讯会议": {
       "localizations": {
         "en": {
@@ -3407,6 +3647,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Custom"
+          }
+        }
+      }
+    },
+    "英语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "西班牙语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanish"
           }
         }
       }
@@ -3487,6 +3747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparing the speech model. Captions will start soon…"
+          }
+        }
+      }
+    },
+    "译文": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation"
           }
         }
       }
@@ -3681,6 +3951,16 @@
         }
       }
     },
+    "这份转写稿没有可翻译的文字。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This transcript has no text to translate."
+          }
+        }
+      }
+    },
     "这份转写稿里改过和删掉的句子都会回到识别的原文。": {
       "localizations": {
         "en": {
@@ -3841,6 +4121,16 @@
         }
       }
     },
+    "配置 AI 服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure AI service"
+          }
+        }
+      }
+    },
     "重命名": {
       "localizations": {
         "en": {
@@ -3877,6 +4167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enroll Again"
+          }
+        }
+      }
+    },
+    "重新翻译": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate again"
           }
         }
       }
@@ -3957,6 +4257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Moting needs these permissions"
+          }
+        }
+      }
+    },
+    "韩语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korean"
           }
         }
       }
