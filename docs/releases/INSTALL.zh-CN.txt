@@ -19,7 +19,7 @@ Moting — 安装与首次使用
 
 校验下载文件
   发布页同时提供 .sha256 文件。将 ZIP 和校验文件放在同一目录，执行：
-  shasum -a 256 -c Moting-0.1.0-macOS-arm64.zip.sha256
+  shasum -a 256 -c Moting-0.1.1-macOS-arm64.zip.sha256
 
 数据
   应用将会议、数据库、模型和声纹保存在当前用户的
