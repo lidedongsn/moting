@@ -56,16 +56,7 @@ python3 - "$PACKAGE" "$ROOT" <<'PY'
 import pathlib, re, subprocess, sys
 package, root = map(pathlib.Path, sys.argv[1:])
 private_values = [str(pathlib.Path.home()).encode() + b"/"]
-# These paths are embedded in the publicly distributed native dependencies.
-# GitHub's macOS runner uses the same /Users/runner home directory.
-upstream_build_paths = (
-    b"/Users/runner/work/onnxruntime-build/onnxruntime-build/",
-    b"/Users/runner/work/sherpa-onnx/sherpa-onnx/",
-)
-email_config = subprocess.run(["git", "-C", str(root), "config", "user.email"], capture_output=True)
-if email_config.returncode not in (0, 1):
-    email_config.check_returncode()
-email = email_config.stdout.strip()
+email = subprocess.check_output(["git", "-C", str(root), "config", "user.email"]).strip()
 if email:
     private_values.append(email)
 config = (root / "App/Local.xcconfig").read_text()
@@ -78,8 +69,6 @@ for path in package.rglob("*"):
     if path.suffix in {".pcm", ".wav", ".sqlite", ".db", ".f32", ".onnx", ".p12", ".mobileprovision"}:
         raise SystemExit("发布包中发现不应分发的文件：" + str(path.relative_to(package)))
     data = path.read_bytes()
-    for prefix in upstream_build_paths:
-        data = data.replace(prefix, b"\0")
     if any(value in data for value in private_values):
         raise SystemExit("发布包中发现本机身份信息：" + str(path.relative_to(package)))
 print("发布包隐私检查通过")
