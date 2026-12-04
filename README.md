@@ -61,7 +61,7 @@ Moting 是一款 macOS 会议录音与转写应用：分别录制麦克风和系
 
 从 [GitHub Releases](https://github.com/lidedongsn/moting/releases/latest) 下载 `Moting-0.1.0-macOS-arm64.zip`，解压后将 `Moting.app` 拖入“应用程序”。支持 Apple Silicon 和 macOS 14.2 及以上版本。
 
-当前下载包采用临时签名，未经 Apple 公证。首次打开的限制、安装步骤与校验方法见 [发布说明](docs/releases/v0.1.0.md)。
+每次推送到 `main` 后，GitHub Actions 会自动打包，并在 [Releases 列表](https://github.com/lidedongsn/moting/releases) 上传对应的开发预发布版和 SHA-256 校验文件。正式版和开发版均采用临时签名，未经 Apple 公证。首次打开的限制、安装步骤与校验方法见 [发布说明](docs/releases/v0.1.0.md)。
 
 ### 准备依赖与工程
 
@@ -102,7 +102,7 @@ xcodebuild -project App/Moting.xcodeproj -scheme Moting \
 
 ### 会后翻译（开发版）
 
-当前开发版新增了转写稿翻译，已发布的 `v0.1.0` 安装包尚未包含此功能。可按上面的源码构建步骤体验：
+当前开发版新增了转写稿翻译。可以从 GitHub Releases 列表下载最新的开发预发布版，也可以按上面的步骤从源码构建：
 
 1. 在“设置 → AI 纪要”中配置 AI 服务；翻译共用该服务、模型和 API Key，也支持本机 Ollama。
 2. 打开已有转写稿的会议，点击工具栏中的“翻译”，选择目标语言后点击“开始翻译”。
@@ -136,7 +136,7 @@ git config core.hooksPath Scripts/git-hooks
 
 默认测试不启用需要真实录音、联网下载或本机会议数据的集成测试。环境变量和更多开发说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-仓库包含 [GitHub Actions 工作流](.github/workflows/ci.yml)，在推送和 Pull Request 时执行 Swift 测试及应用编译检查。CI 不执行安装、签名或发布。
+仓库包含 [CI 工作流](.github/workflows/ci.yml)，在推送和 Pull Request 时执行 Swift 测试及应用编译检查。[打包工作流](.github/workflows/package.yml) 处理 `main` 推送后的开发版分发。
 
 ## 问题反馈
 

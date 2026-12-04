@@ -1,0 +1,98 @@
+name: Package macOS
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-macos-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Build Apple Silicon installer
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare dependencies
+        run: |
+          test "$(uname -m)" = arm64
+          brew install xcodegen
+          ./Scripts/fetch-sherpa-onnx.sh
+
+      - name: Package macOS application
+        run: ./Scripts/package-release.sh
+
+      - name: Show build failures
+        if: failure()
+        run: |
+          if [[ -f .build/releases/build.log ]]; then
+            tail -n 100 .build/releases/build.log
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moting-macos-arm64
+          path: |
+            .build/releases/Moting-*-macOS-arm64.zip
+            .build/releases/Moting-*-macOS-arm64.zip.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          overwrite: true
+
+  publish:
+    name: Publish GitHub prerelease
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moting-macos-arm64
+          path: dist
+
+      - name: Verify and publish installer
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          zip=(Moting-*-macOS-arm64.zip)
+          test "${#zip[@]}" -eq 1
+          checksum="${zip[0]}.sha256"
+          shasum -a 256 -c "$checksum"
+
+          tag="build-$GITHUB_SHA"
+          title="Moting 开发版 (${GITHUB_SHA:0:7})"
+          notes="此安装包由 main 分支提交 $GITHUB_SHA 自动构建。
+
+          适用于 Apple Silicon 和 macOS 14.2 或更新版本。安装包采用临时签名，未经 Apple 公证。首次打开和校验步骤见压缩包内的 README.txt。"
+
+          if is_draft=$(gh release view "$tag" --json isDraft --jq '.isDraft' 2>/dev/null); then
+            if [[ "$is_draft" == true ]]; then
+              gh release upload "$tag" "${zip[0]}" "$checksum" --clobber
+              gh release edit "$tag" --draft=false --prerelease --latest=false
+            fi
+          else
+            gh release create "$tag" "${zip[0]}" "$checksum" \
+              --target "$GITHUB_SHA" --title "$title" --notes "$notes" \
+              --prerelease --latest=false
+          fi
+
+          assets=$(gh release view "$tag" --json assets --jq '.assets[] | select(.state == "uploaded") | .name')
+          grep -Fxq "${zip[0]}" <<< "$assets"
+          grep -Fxq "$checksum" <<< "$assets"
+          printf '[%s](https://github.com/%s/releases/tag/%s)\n' "$title" "$GH_REPO" "$tag" >> "$GITHUB_STEP_SUMMARY"

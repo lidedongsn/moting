@@ -56,7 +56,10 @@ python3 - "$PACKAGE" "$ROOT" <<'PY'
 import pathlib, re, subprocess, sys
 package, root = map(pathlib.Path, sys.argv[1:])
 private_values = [str(pathlib.Path.home()).encode() + b"/"]
-email = subprocess.check_output(["git", "-C", str(root), "config", "user.email"]).strip()
+email_config = subprocess.run(["git", "-C", str(root), "config", "user.email"], capture_output=True)
+if email_config.returncode not in (0, 1):
+    email_config.check_returncode()
+email = email_config.stdout.strip()
 if email:
     private_values.append(email)
 config = (root / "App/Local.xcconfig").read_text()
